@@ -157,8 +157,8 @@ export default function OrbitAILanding() {
             {[
               { name: "DASHBOARD", href: "/dashboard" },
               { name: "AI SIGNALS", href: "#" },
-              { name: "LUNA CHAT", href: "#" },
-              { name: "ASTRO CHARTS", href: "#" },
+              { name: "LUNA CHAT", href: "/luna-chat" },
+              { name: "ASTRO CHARTS", href: "/astro-charts" },
               { name: "COMMUNITY", href: "#" }
             ].map((item, index) => (
               <li key={item.name} className="transition-all duration-500" style={{ transitionDelay: `${index * 100}ms` }}>
@@ -236,28 +236,30 @@ export default function OrbitAILanding() {
               className="flex space-x-4 mt-8 transform transition-all duration-1000"
               style={{ transitionDelay: "1300ms" }}
             >
-              <Link href="/dashboard">
+              <Link href="/luna-chat">
                 <button
                   className="px-8 py-3 bg-gradient-to-r from-[#a3ff12] to-purple-500 text-black font-bold hover:from-purple-500 hover:to-[#a3ff12] transition-all relative group overflow-hidden"
                   style={{
                     clipPath: "polygon(0 0, 100% 0, 90% 100%, 10% 100%)",
                   }}
                 >
-                  <span className="relative z-10">START TRADING</span>
+                  <span className="relative z-10">CHAT WITH LUNA AI</span>
                   <span className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
                   <span className="absolute bottom-0 left-0 w-full h-1 bg-black transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
                 </button>
               </Link>
-              <button
-                className="px-8 py-3 border border-[#a3ff12] text-[#a3ff12] font-bold hover:bg-[#a3ff12] hover:bg-opacity-10 transition-all relative group overflow-hidden"
-                style={{
-                  clipPath: "polygon(10% 0, 90% 0, 100% 100%, 0% 100%)",
-                }}
-              >
-                <span className="relative z-10">EXPLORE COSMOS</span>
-                <span className="absolute inset-0 bg-[#a3ff12] opacity-0 group-hover:opacity-10 transition-opacity"></span>
-                <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#a3ff12] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
-              </button>
+              <Link href="/dashboard">
+                <button
+                  className="px-8 py-3 border border-[#a3ff12] text-[#a3ff12] font-bold hover:bg-[#a3ff12] hover:bg-opacity-10 transition-all relative group overflow-hidden"
+                  style={{
+                    clipPath: "polygon(10% 0, 90% 0, 100% 100%, 0% 100%)",
+                  }}
+                >
+                  <span className="relative z-10">START TRADING</span>
+                  <span className="absolute inset-0 bg-[#a3ff12] opacity-0 group-hover:opacity-10 transition-opacity"></span>
+                  <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#a3ff12] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                </button>
+              </Link>
             </div>
 
             {/* Feature badges */}
@@ -346,22 +348,23 @@ export default function OrbitAILanding() {
             {
               title: "Luna AI Assistant",
               description: "Natural language trading insights powered by celestial wisdom",
-              icon: "🌙",
+              href: "/luna-chat",
             },
             {
               title: "Orbit Signals",
               description: "AI-generated trading signals based on astrological patterns",
-              icon: "⭐",
+              href: "#",
             },
             {
               title: "Risk Oracle",
               description: "Advanced risk management with planetary cycle analysis",
-              icon: "🔮",
+              href: "#",
             },
           ].map((feature, index) => (
-            <div
+            <Link
               key={feature.title}
-              className={`border border-[#a3ff12]/30 bg-black/50 backdrop-blur-sm p-6 relative group hover:border-[#a3ff12] transition-all duration-300 transform ${
+              href={feature.href}
+              className={`block border border-[#a3ff12]/30 bg-black/50 backdrop-blur-sm p-6 relative group hover:border-[#a3ff12] transition-all duration-300 transform cursor-pointer ${
                 isLoaded ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
               }`}
               style={{ 
@@ -370,10 +373,14 @@ export default function OrbitAILanding() {
               }}
             >
               <div className="absolute top-0 right-0 w-0 h-0 border-t-[20px] border-t-transparent border-r-[20px] border-r-[#a3ff12]/30 group-hover:border-r-[#a3ff12] transition-colors"></div>
-              <div className="text-4xl mb-4">{feature.icon}</div>
-              <h3 className="text-[#a3ff12] font-bold text-lg mb-2">{feature.title}</h3>
-              <p className="text-gray-400 text-sm">{feature.description}</p>
-            </div>
+              <h3 className="text-[#a3ff12] font-bold text-xl mb-3">{feature.title}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed">{feature.description}</p>
+              {feature.href === "/luna-chat" && (
+                <div className="mt-4 text-xs text-[#a3ff12] opacity-0 group-hover:opacity-100 transition-opacity">
+                  Click to chat →
+                </div>
+              )}
+            </Link>
           ))}
         </section>
 
@@ -412,13 +419,18 @@ export default function OrbitAILanding() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#a3ff12]/10 to-purple-600/10"></div>
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
-                  <div className="text-6xl font-bold text-[#a3ff12] mb-2">76%</div>
-                  <div className="text-purple-400">Prediction Accuracy</div>
+                  <div className="text-6xl font-bold text-[#a3ff12] mb-2 animate-pulse">76%</div>
+                  <div className="text-purple-400 animate-fade-in-out">Prediction Accuracy</div>
                   <div className="mt-8 space-y-2">
                     <div className="w-48 h-2 bg-gray-800 rounded-full overflow-hidden">
                       <div className="w-4/5 h-full bg-gradient-to-r from-[#a3ff12] to-purple-500 animate-pulse"></div>
                     </div>
-                    <div className="text-xs text-gray-400">Processing orbital data...</div>
+                    <div className="text-xs text-gray-400">
+                      <span className="inline-block animate-text-slide">
+                        Processing orbital data
+                        <span className="animate-dots">...</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -479,42 +491,52 @@ export default function OrbitAILanding() {
           </div>
         </section>
 
-        {/* Luna AI Chat Section */}
+        {/* Luna AI Chat Section - Enhanced CTA */}
         <section className="mt-32 relative">
           <div className="absolute -left-8 top-0 w-1 h-full bg-gradient-to-b from-[#a3ff12] to-transparent opacity-50"></div>
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-[#a3ff12] mb-2">LUNA AI ASSISTANT</h2>
-            <h3 className="text-2xl text-purple-400">Your Personal Orbital Trading Companion</h3>
+            <h2 className="text-5xl font-bold text-[#a3ff12] mb-2">MEET LUNA AI</h2>
+            <h3 className="text-3xl text-purple-400 mb-4">Your Personal Orbital Trading Companion</h3>
+            <p className="text-gray-300 max-w-2xl mx-auto mb-8">
+              Experience the future of trading with our AI-powered celestial oracle. Luna combines real-time market data 
+              with ancient astrological wisdom to provide insights no other platform can offer.
+            </p>
+            <Link href="/luna-chat">
+              <button className="px-10 py-4 bg-gradient-to-r from-[#a3ff12] to-purple-500 text-black font-bold text-lg hover:from-purple-500 hover:to-[#a3ff12] transition-all transform hover:scale-105 shadow-lg hover:shadow-[#a3ff12]/50">
+                START CHATTING WITH LUNA AI
+              </button>
+            </Link>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 title: "Natural Language Queries",
                 desc: "Ask questions in plain English about market conditions and orbital influences",
-                example: '"How will the upcoming lunar eclipse affect Bitcoin?"',
-                icon: "💬"
+                example: '"How will the upcoming lunar eclipse affect Bitcoin?"'
               },
               {
                 title: "Personalized Insights",
                 desc: "Get trading suggestions based on your birth chart and risk profile",
-                example: '"What cryptocurrencies align with my astrological profile?"',
-                icon: "🎯"
+                example: '"What cryptocurrencies align with my astrological profile?"'
               },
               {
                 title: "Real-Time Alerts",
                 desc: "Receive notifications when orbital events align with your trading strategy",
-                example: '"Alert me when Mercury enters my profit zone"',
-                icon: "🔔"
+                example: '"Alert me when Mercury enters my profit zone"'
               }
             ].map((feature, idx) => (
-              <div key={idx} className="bg-black/50 border border-[#a3ff12]/30 p-6 rounded-lg hover:border-[#a3ff12] transition-all">
-                <div className="text-4xl mb-4">{feature.icon}</div>
-                <h4 className="text-[#a3ff12] font-bold text-lg mb-2">{feature.title}</h4>
-                <p className="text-gray-400 text-sm mb-4">{feature.desc}</p>
-                <div className="bg-gray-900/50 p-3 rounded border border-gray-800">
-                  <p className="text-xs text-purple-400 italic">{feature.example}</p>
+              <Link key={idx} href="/luna-chat" className="block group">
+                <div className="bg-black/50 border border-[#a3ff12]/30 p-6 rounded-lg hover:border-[#a3ff12] transition-all cursor-pointer transform hover:scale-105">
+                  <h4 className="text-[#a3ff12] font-bold text-xl mb-3">{feature.title}</h4>
+                  <p className="text-gray-400 text-sm mb-4 leading-relaxed">{feature.desc}</p>
+                  <div className="bg-gray-900/50 p-3 rounded border border-gray-800">
+                    <p className="text-xs text-purple-400 italic">{feature.example}</p>
+                  </div>
+                  <div className="mt-4 text-xs text-[#a3ff12] opacity-0 group-hover:opacity-100 transition-opacity text-right">
+                    Try with Luna AI →
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
